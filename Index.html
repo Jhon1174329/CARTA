@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta a los Reyes Magos</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Georgia, serif;
+    overflow:hidden;
+}
+
+/* NIEVE */
+.nieve{
+    position:absolute;
+    top:-10px;
+    color:white;
+    animation:caer linear infinite;
+    opacity:0.8;
+    z-index:1;
+}
+@keyframes caer{
+    to{ transform:translateY(110vh); }
+}
+
+/* ESTRELLAS */
+.estrella{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:parpadear 3s infinite alternate;
+    z-index:0;
+}
+@keyframes parpadear{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+/* CARTA */
+.carta{
+    width:380px;
+    max-width:90vw;
+    background:#fffef6;
+    border-radius:16px;
+    box-shadow:0 0 40px rgba(255,215,0,.7);
+    border-left:10px solid #FFD700;
+    padding:32px 28px 45px;
+    z-index:2;
+
+    transform:scaleY(0);
+    transform-origin:top;
+    animation:desenvolver 2.2s ease forwards;
+}
+
+@keyframes desenvolver{
+    from{transform:scaleY(0); opacity:0;}
+    to{transform:scaleY(1); opacity:1;}
+}
+
+.texto{
+    white-space:pre-wrap;
+    font-size:16px;
+    line-height:1.65;
+}
+
+/* FIRMA */
+.firma{
+    margin-top:30px;
+    font-family:'Brush Script MT', cursive;
+    font-size:30px;
+    color:#0033A0;
+    opacity:0;
+}
+.firma.activa{
+    animation:firma 2s forwards;
+}
+@keyframes firma{
+    from{opacity:0; transform:translateX(-20px);}
+    to{opacity:1; transform:translateX(0);}
+}
+
+/* MENSAJE */
+.mensaje{
+    position:absolute;
+    bottom:25px;
+    color:#FFD700;
+    font-size:14px;
+    z-index:3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="musica" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/12/13/audio_3c6c6c7c65.mp3">
+</audio>
+
+<audio id="papel">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_40a5c96bb2.mp3">
+</audio>
+
+<div class="mensaje">🎄 Carta navideña desplegándose ✨</div>
+
+<!-- CARTA -->
+<div class="carta">
+    <div class="texto" id="textoCarta"></div>
+    <div class="firma" id="firma">
+        Juan – Águila de Corazón 💛💙🦅
+    </div>
+</div>
+
+<script>
+// ESTRELLAS
+for(let i=0;i<120;i++){
+    const e=document.createElement('div');
+    e.className='estrella';
+    e.style.top=Math.random()*100+'vh';
+    e.style.left=Math.random()*100+'vw';
+    e.style.animationDuration=(2+Math.random()*3)+'s';
+    document.body.appendChild(e);
+}
+
+// NIEVE
+setInterval(()=>{
+    const n=document.createElement('div');
+    n.className='nieve';
+    n.innerHTML='❄';
+    n.style.left=Math.random()*100+'vw';
+    n.style.fontSize=(8+Math.random()*14)+'px';
+    n.style.animationDuration=(5+Math.random()*5)+'s';
+    document.body.appendChild(n);
+    setTimeout(()=>n.remove(),10000);
+},200);
+
+// TEXTO
+const textoCarta=document.getElementById('textoCarta');
+const firma=document.getElementById('firma');
+const musica=document.getElementById('musica');
+const papel=document.getElementById('papel');
+
+const contenido=`Queridos Reyes Magos ✨
+
+Este año me esforcé mucho por ser mejor persona y buen alumno 📚.
+Nunca dejé de intentarlo, aunque a veces no entregué todo a tiempo 😅.
+
+Les pido:
+🎁 Salud para mi familia
+🏠 Alegría para mi hogar
+🙏 Y para mí… un buen 97 en la materia
+(o mínimo que me recuperen las firmas 😇).
+
+Y que al América siempre le vaya bien 💛💙
+
+¡AMÉN! ⚽✨
+
+Con cariño,`;
+
+let i=0;
+function escribir(){
+    if(i<contenido.length){
+        textoCarta.innerHTML+=contenido.charAt(i++);
+        setTimeout(escribir,40);
+    }else{
+        firma.classList.add('activa');
+    }
+}
+
+// INICIO
+window.addEventListener('load',()=>{
+    papel.play();
+    escribir();
+    try{
+        musica.volume=0.4;
+        musica.play();
+    }catch(e){}
+});
+</script>
+
+</body>
+</html>
